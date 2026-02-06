@@ -31,6 +31,8 @@ entradaDeDados.question("Digite o nome do Cliente: ", function (nome) {
                                 console.log("ERRO: Existem campos obrigatorios que não foram preenchidos !!!")
                             } else if (isNaN(taxaJuros) || isNaN(tempo) || isNaN(valorDaCompra)) {
                                 console.log("ERRO: Somente numeros são permitidos nas entradas da taxa de juros, tempo de pagamento e valor do Produto !!!")
+                            } else if (!isNaN(nomeDoCliente) || !isNaN(produtoDoCliente) || !isNaN(empresa)) {
+                                console.log("ERRO: Somente letras são permitidas no Nome do cliente, produto e empresa!!!")
                             } else if (
                                 mesOuAno != "mes" && mesOuAno != "meses" &&
                                 mesOuAno != "mês" && mesOuAno != "MES" &&
@@ -55,11 +57,11 @@ entradaDeDados.question("Digite o nome do Cliente: ", function (nome) {
                                     novoTempo = tempo
                                 }
 
-                                ajusteJuros = taxaJuros/100
+                                ajusteJuros = taxaJuros / 100
                                 montante = (Number(valorDaCompra) * (1 + Number(ajusteJuros)) ** Number(novoTempo))
 
-                                let precoParcelado = (Number(montante)/Number(novoTempo))
-                                let valorAMais = (Number(montante)-Number(valorDaCompra))
+                                let precoParcelado = (Number(montante) / Number(novoTempo))
+                                let valorAMais = (Number(montante) - Number(valorDaCompra))
 
                                 console.log(`\n************************[${nomeEmpresa}]************************`)
                                 console.log(`Muito obrigado por realizar a sua compra conosco Sr(a) ${nomeDoCliente}.`)
